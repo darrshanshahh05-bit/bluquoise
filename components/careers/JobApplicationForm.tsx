@@ -61,24 +61,24 @@ export default function JobApplicationForm({ jobId, jobTitle }: JobApplicationFo
         setIsSubmitting(true)
 
         try {
-            const submitData = new FormData()
-            submitData.append('jobId', jobId)
-            submitData.append('jobTitle', jobTitle)
-            submitData.append('name', formData.name)
-            submitData.append('email', formData.email)
-            submitData.append('phone', formData.phone)
-            submitData.append('linkedin', formData.linkedin)
-            submitData.append('coverLetter', formData.coverLetter)
-            if (resume) submitData.append('resume', resume)
+            // Create mailto link with application details
+            const subject = encodeURIComponent(`Job Application: ${jobTitle}`)
+            const body = encodeURIComponent(
+                `Name: ${formData.name}\n` +
+                `Email: ${formData.email}\n` +
+                `Phone: ${formData.phone}\n` +
+                `LinkedIn: ${formData.linkedin || 'Not provided'}\n\n` +
+                `Cover Letter:\n${formData.coverLetter || 'Not provided'}\n\n` +
+                `Note: Please attach your resume when replying.`
+            )
 
-            const res = await fetch('/api/applications', {
-                method: 'POST',
-                body: submitData,
-            })
+            // Open email client
+            window.location.href = `mailto:careers@bluquoise.com?subject=${subject}&body=${body}`
 
-            if (!res.ok) throw new Error('Failed to submit application')
-
-            setIsSuccess(true)
+            // Show success after short delay
+            setTimeout(() => {
+                setIsSuccess(true)
+            }, 1000)
         } catch {
             setError('Failed to submit application. Please try again.')
         } finally {
