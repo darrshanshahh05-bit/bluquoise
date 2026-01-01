@@ -1,0 +1,21 @@
+{
+    "name": "Bluquoise",
+    "short_name": "Bluquoise",
+    "description": "AI-Powered Software Development & IT Solutions",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0A2540",
+    "theme_color": "#1ED1AD",
+    "icons": [
+        {
+            "src": "/images/bluquoise-logo.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/images/bluquoise-logo.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

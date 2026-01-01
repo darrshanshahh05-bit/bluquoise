@@ -1,0 +1,44 @@
+# DNS Records for bluquoise.com
+# Import this file into Cloudflare or add records manually
+
+# ============================================
+# GOOGLE SEARCH CONSOLE VERIFICATION (CNAME)
+# ============================================
+# Type: CNAME
+# Name: wwxvg6khwfth
+# Target: gv-w2x2zsnup5srh3.dv.googlehosted.com
+# Proxy: OFF (DNS only - gray cloud)
+# TTL: Auto
+
+wwxvg6khwfth    CNAME    gv-w2x2zsnup5srh3.dv.googlehosted.com
+
+# ============================================
+# WEBSITE A RECORD (Update IP as needed)
+# ============================================
+# Type: A
+# Name: @ (or bluquoise.com)
+# Content: YOUR_SERVER_IP
+# Proxy: ON (orange cloud)
+
+# ============================================
+# WWW SUBDOMAIN
+# ============================================
+# Type: CNAME
+# Name: www
+# Target: bluquoise.com
+# Proxy: ON (orange cloud)
+
+www    CNAME    bluquoise.com
+
+# ============================================
+# ZONE FILE FORMAT (for import)
+# ============================================
+; bluquoise.com DNS Zone File
+$ORIGIN bluquoise.com.
+$TTL 300
+
+; Google Search Console Verification
+wwxvg6khwfth    IN    CNAME    gv-w2x2zsnup5srh3.dv.googlehosted.com.
+
+; WWW redirect
+www    IN    CNAME    bluquoise.com.

@@ -1,0 +1,12 @@
+# Bluquoise Robots.txt
+# https://www.bluquoise.com
+
+User-agent: *
+Allow: /
+
+# Disallow admin and API routes
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://www.bluquoise.com/sitemap.xml

@@ -1,0 +1,99 @@
+.banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-navy);
+    padding: var(--space-4) var(--space-6);
+    z-index: 1000;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.content {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+}
+
+.text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: var(--text-sm);
+    flex: 1;
+    min-width: 200px;
+}
+
+.link {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.link:hover {
+    color: var(--primary-dark);
+}
+
+.buttons {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.declineBtn {
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.declineBtn:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    color: white;
+}
+
+.acceptBtn {
+    padding: var(--space-2) var(--space-4);
+    background: var(--primary);
+    color: var(--secondary);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.acceptBtn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+    .content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .buttons {
+        width: 100%;
+        justify-content: center;
+    }
+}

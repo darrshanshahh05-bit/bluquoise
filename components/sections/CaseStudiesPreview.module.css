@@ -1,0 +1,309 @@
+/* Customer Success Stories - Home Page Section with Glassmorphism */
+
+.section {
+    padding: var(--space-20) 0;
+    background: linear-gradient(135deg, #0a2540 0%, #0d3a5c 50%, #0a2540 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background decorations */
+.section::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(30, 209, 173, 0.15) 0%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+.section::after {
+    content: '';
+    position: absolute;
+    bottom: -200px;
+    left: -200px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+    z-index: 1;
+}
+
+.header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto var(--space-12);
+}
+
+.label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-5);
+    background: rgba(30, 209, 173, 0.15);
+    backdrop-filter: blur(10px);
+    color: var(--primary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-5);
+    border: 1px solid rgba(30, 209, 173, 0.2);
+}
+
+.title {
+    font-size: var(--text-4xl);
+    color: var(--text-light);
+    margin-bottom: var(--space-4);
+}
+
+.description {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+}
+
+/* Glassmorphism Card */
+.card {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(30, 209, 173, 0.4);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.cardLink {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+}
+
+/* Card Header */
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+}
+
+.industry {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.industry svg {
+    color: var(--primary);
+}
+
+.serviceBadge {
+    padding: var(--space-1) var(--space-3);
+    background: rgba(30, 209, 173, 0.2);
+    color: var(--primary);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(30, 209, 173, 0.3);
+}
+
+/* Card Content */
+.cardTitle {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: var(--space-2);
+    line-height: 1.3;
+    transition: color 0.2s ease;
+}
+
+.card:hover .cardTitle {
+    color: var(--primary);
+}
+
+.cardClient {
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: var(--space-3);
+}
+
+.cardDescription {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-5);
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Metrics */
+.metrics {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-5);
+}
+
+.metric {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    flex: 1;
+}
+
+.metricIcon {
+    color: var(--primary);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.metricValue {
+    display: block;
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--text-light);
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.metricLabel {
+    display: block;
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.2;
+}
+
+/* Card Footer */
+.cardFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.techStack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.techBadge {
+    padding: var(--space-1) var(--space-2);
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    border-radius: var(--radius-md);
+}
+
+.techMore {
+    padding: var(--space-1) var(--space-2);
+    background: rgba(30, 209, 173, 0.2);
+    color: var(--primary);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    border-radius: var(--radius-md);
+}
+
+.cardCta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--primary);
+    transition: gap 0.2s ease;
+    flex-shrink: 0;
+}
+
+.card:hover .cardCta {
+    gap: var(--space-2);
+}
+
+/* CTA */
+.cta {
+    text-align: center;
+    margin-top: var(--space-12);
+}
+
+.ctaBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-8);
+    background: var(--primary);
+    color: var(--secondary);
+    font-weight: 700;
+    border-radius: var(--radius-lg);
+    transition: all 0.3s ease;
+}
+
+.ctaBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(30, 209, 173, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .title {
+        font-size: var(--text-3xl);
+    }
+
+    .metrics {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .metric {
+        flex: none;
+    }
+}
