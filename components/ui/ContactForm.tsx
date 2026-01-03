@@ -8,6 +8,9 @@ interface ContactFormProps {
     source?: string
 }
 
+// Web3Forms Access Key
+const WEB3FORMS_ACCESS_KEY = '631bbd17-3d7d-466b-841d-dacf2de195d0'
+
 export default function ContactForm({ source = 'website' }: ContactFormProps) {
     const [formData, setFormData] = useState({
         name: '',
@@ -36,17 +39,35 @@ export default function ContactForm({ source = 'website' }: ContactFormProps) {
         setIsSubmitting(true)
 
         try {
-            const res = await fetch('/api/contact', {
+            const response = await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ ...formData, source }),
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    access_key: WEB3FORMS_ACCESS_KEY,
+                    name: formData.name,
+                    email: formData.email,
+                    phone: formData.phone || 'Not provided',
+                    company: formData.company || 'Not provided',
+                    message: formData.message,
+                    source: source,
+                    subject: `New Contact Form Submission from ${formData.name}`,
+                    from_name: 'Bluquoise Website',
+                }),
             })
 
-            if (!res.ok) throw new Error('Failed to submit')
+            const result = await response.json()
 
-            setIsSuccess(true)
+            if (result.success) {
+                setIsSuccess(true)
+                setFormData({ name: '', email: '', phone: '', company: '', message: '' })
+            } else {
+                throw new Error(result.message || 'Failed to submit')
+            }
         } catch {
-            setError('Failed to send message. Please try again.')
+            setError('Failed to send message. Please try again or email us directly.')
         } finally {
             setIsSubmitting(false)
         }
