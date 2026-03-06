@@ -141,9 +141,41 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { slug } = await params
     const job = jobs[slug]
     if (!job) return { title: 'Job Not Found' }
+    // SEO Limit: Title < 60 chars, Description < 160 chars
+    const seoTitle = job.title.length > 40 ? `${job.title.substring(0, 37)}...` : job.title
+    const seoDescription = job.description.length > 155 ? `${job.description.substring(0, 152)}...` : job.description
+
     return {
-        title: job.title,
-        description: job.description,
+        title: `${seoTitle} | Careers at Bluquoise`,
+        description: seoDescription,
+        keywords: [
+            ...job.skills,
+            ...job.tags,
+            'job opening',
+            'career opportunity',
+            'Bluquoise careers',
+            `${job.department} jobs`,
+            `${job.location} developer jobs`,
+        ],
+        openGraph: {
+            title: `${job.title} | Careers at Bluquoise`,
+            description: job.description,
+            url: `https://www.bluquoise.com/careers/${slug}/`,
+            type: 'website',
+            siteName: 'Bluquoise',
+            images: ['https://www.bluquoise.com/images/og-image.jpg'],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: `${job.title} | We're Hiring!`,
+            description: `${job.type} · ${job.location} · ${job.experience} experience`,
+            images: ['https://www.bluquoise.com/images/og-image.jpg'],
+            creator: '@bluquoise',
+            site: '@bluquoise',
+        },
+        alternates: {
+            canonical: `https://www.bluquoise.com/careers/${slug}/`,
+        },
     }
 }
 
@@ -160,5 +192,46 @@ export default async function CareerDetailPage({ params }: { params: Promise<{ s
         )
     }
 
-    return <CareerDetailClient job={job} />
+    const jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'JobPosting',
+        title: job.title,
+        description: job.description,
+        datePosted: '2026-02-12',
+        validThrough: '2026-06-30',
+        employmentType: job.type === 'Full-time' ? 'FULL_TIME' : 'PART_TIME',
+        hiringOrganization: {
+            '@type': 'Organization',
+            name: 'Bluquoise',
+            sameAs: 'https://www.bluquoise.com/',
+            logo: 'https://www.bluquoise.com/images/bluquoise-logo.png',
+        },
+        jobLocation: {
+            '@type': 'Place',
+            address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Mumbai',
+                addressRegion: 'Maharashtra',
+                addressCountry: 'IN',
+            },
+        },
+        jobLocationType: 'TELECOMMUTE',
+        applicantLocationRequirements: {
+            '@type': 'Country',
+            name: 'India',
+        },
+        skills: job.skills.join(', '),
+        experienceRequirements: job.experience,
+        qualifications: job.requirements.join('; '),
+    }
+
+    return (
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
+            <CareerDetailClient job={job} />
+        </>
+    )
 }

@@ -1,12 +1,13 @@
-# Bluquoise Robots.txt
-# https://www.bluquoise.com
-
 User-agent: *
 Allow: /
 
-# Disallow admin and API routes
-Disallow: /admin/
-Disallow: /api/
-
-# Sitemap location
+# Sitemaps
 Sitemap: https://www.bluquoise.com/sitemap.xml
+
+# No crawl delay for Googlebot (handled by default User-agent: *)
+# Keeping minor delays for other aggressive scrapers
+User-agent: dotbot
+Crawl-delay: 2
+
+User-agent: AhrefsBot
+Crawl-delay: 2

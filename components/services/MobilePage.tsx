@@ -12,6 +12,8 @@ import styles from './ServiceDetailPage.module.css'
 import CaseStudyCard from '@/components/case-studies/CaseStudyCard'
 import { getCaseStudiesByService } from '@/data/caseStudiesData'
 import TechStackGrid from '@/components/shared/TechStackGrid'
+import { blogPosts } from '@/data/blogsData'
+import { Calendar, Clock } from 'lucide-react'
 
 const benefits = [
     {
@@ -241,7 +243,7 @@ export default function MobilePage() {
                                 using a single codebase. Delivering seamless experiences across all devices.
                             </p>
                             <div className={styles.heroCtas}>
-                                <Link href="/contact" className={styles.primaryBtn}>
+                                <Link href="/contact/" className={styles.primaryBtn}>
                                     Build Your App <ArrowRight size={18} />
                                 </Link>
                                 <Link href="#case-studies" className={styles.secondaryBtn}>
@@ -318,7 +320,7 @@ export default function MobilePage() {
                             <span className={styles.sectionLabel}>Success Stories</span>
                             <h2>Mobile Development Case Studies</h2>
                         </div>
-                        <Link href="/case-studies?service=mobile" className={styles.viewAllLink}>
+                        <Link href="/case-studies/?service=mobile" className={styles.viewAllLink}>
                             View All <ArrowRight size={16} />
                         </Link>
                     </div>
@@ -467,6 +469,51 @@ export default function MobilePage() {
                 </div>
             </section>
 
+            {/* Latest Insights Section */}
+            <section className={styles.insightsSection}>
+                <div className={styles.container}>
+                    <div className={styles.insightsHeader}>
+                        <div>
+                            <span className={styles.sectionLabel}>Insights</span>
+                            <h2 className={styles.sectionTitle}>Latest from our Blog</h2>
+                        </div>
+                        <Link href="/blogs/" className={styles.viewAllLink}>
+                            View All <ArrowRight size={16} />
+                        </Link>
+                    </div>
+
+                    <div className={styles.insightsGrid}>
+                        {blogPosts
+                            .filter(post => post.category === 'Management' || post.category === 'Design')
+                            .slice(0, 3)
+                            .map((post, i) => (
+                                <motion.div
+                                    key={post.slug}
+                                    className={styles.insightCard}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.1 }}
+                                >
+                                    <div className={styles.insightImageWrapper}>
+                                        <img src={post.image} alt={post.title} className={styles.insightImage} />
+                                    </div>
+                                    <div className={styles.insightContent}>
+                                        <span className={styles.insightCategory}>{post.category}</span>
+                                        <h3 className={styles.insightTitle}>
+                                            <Link href={`/blogs/${post.slug}/`}>{post.title}</Link>
+                                        </h3>
+                                        <div className={styles.insightMeta}>
+                                            <span><Calendar size={14} /> {post.date}</span>
+                                            <span><Clock size={14} /> {post.readTime}</span>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            ))}
+                    </div>
+                </div>
+            </section>
+
             {/* CTA Section */}
             <section className={styles.ctaSection}>
                 <div className={styles.container}>
@@ -480,7 +527,7 @@ export default function MobilePage() {
                         <p>
                             Let's discuss your project and create a powerful mobile experience for your users.
                         </p>
-                        <Link href="/contact" className={styles.ctaBtn}>
+                        <Link href="/contact/" className={styles.ctaBtn}>
                             Start Your Project <ArrowRight size={18} />
                         </Link>
                     </motion.div>

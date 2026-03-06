@@ -21,12 +21,18 @@ const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Bluquoise',
+    alternateName: 'Bluquoise IT Solutions',
     url: 'https://www.bluquoise.com',
-    description: 'AI-Powered Software Development & IT Solutions',
-    potentialAction: {
-        '@type': 'SearchAction',
-        target: 'https://www.bluquoise.com/search?q={search_term_string}',
-        'query-input': 'required name=search_term_string'
+    description: 'Hire vetted AI & software developers in India. Expert React, Next.js, and AI/ML engineering. Deployed in 48 hours.',
+    keywords: [
+        'Artificial Intelligence', 'Large Language Models', 'Agentic AI',
+        'React Development', 'Next.js Experts', 'Custom Software India'
+    ],
+    mainEntity: {
+        '@type': 'Service',
+        name: 'AI & Software Development',
+        serviceType: 'Software Engineering',
+        areaServed: 'Worldwide'
     },
     publisher: {
         '@type': 'Organization',

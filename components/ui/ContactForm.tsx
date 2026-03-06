@@ -47,14 +47,15 @@ export default function ContactForm({ source = 'website' }: ContactFormProps) {
                 },
                 body: JSON.stringify({
                     access_key: WEB3FORMS_ACCESS_KEY,
+                    subject: `New Contact Form Submission from ${formData.name}`,
+                    from_name: 'Bluquoise Website',
                     name: formData.name,
                     email: formData.email,
                     phone: formData.phone || 'Not provided',
                     company: formData.company || 'Not provided',
                     message: formData.message,
                     source: source,
-                    subject: `New Contact Form Submission from ${formData.name}`,
-                    from_name: 'Bluquoise Website',
+                    to: 'support@bluquoise.com', // Explicit recipient
                 }),
             })
 

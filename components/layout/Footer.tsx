@@ -1,28 +1,30 @@
 'use client'
 
 import Link from 'next/link'
-import { Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram, Youtube, ArrowRight } from 'lucide-react'
+import { Phone, Mail, MapPin, Twitter, Linkedin, Instagram, ArrowRight } from 'lucide-react'
 import styles from './Footer.module.css'
 
 const usefulLinks1 = [
-    { label: 'About Us', href: '/about' },
-    { label: 'Our Services', href: '/services' },
-    { label: 'Our Expertise', href: '/expertise' },
-    { label: 'Case Studies', href: '/case-studies' },
+    { label: 'About Us', href: '/about/' },
+    { label: 'Our Services', href: '/services/' },
+    { label: 'Our Expertise', href: '/expertise/' },
+    { label: 'Case Studies', href: '/case-studies/' },
 ]
 
 const usefulLinks2 = [
-    { label: 'Blogs', href: '/blogs' },
-    { label: 'Careers', href: '/careers' },
-    { label: 'Contact Us', href: '/contact' },
+    { label: 'AI Development', href: '/services/ai-development/' },
+    { label: 'Web Development', href: '/services/web/' },
+    { label: 'Mobile App Development', href: '/services/mobile/' },
+    { label: 'UI/UX Design', href: '/services/ui-ux/' },
+    { label: 'Blogs', href: '/blogs/' },
+    { label: 'Careers', href: '/careers/' },
+    { label: 'Contact Us', href: '/contact/' },
 ]
 
 const socialLinks = [
-    { icon: Facebook, href: '#', label: 'Facebook' },
-    { icon: Twitter, href: '#', label: 'Twitter' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn' },
-    { icon: Instagram, href: '#', label: 'Instagram' },
-    { icon: Youtube, href: '#', label: 'YouTube' },
+    { icon: Twitter, href: 'https://x.com/bluquoise', label: 'X (Twitter)' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/company/bluquoise/', label: 'LinkedIn' },
+    { icon: Instagram, href: 'https://www.instagram.com/bluquoise/', label: 'Instagram' },
 ]
 
 export default function Footer() {
@@ -35,7 +37,7 @@ export default function Footer() {
                         <div className={styles.logoWrapper}>
                             <img
                                 src="/images/bluquoise-logo.png"
-                                alt="Bluquoise"
+                                alt="Bluquoise - Premier Software Development Company"
                                 className={styles.logoImage}
                             />
                         </div>
@@ -51,6 +53,8 @@ export default function Footer() {
                                 href={social.href}
                                 className={styles.socialLink}
                                 aria-label={social.label}
+                                target="_blank"
+                                rel="noopener noreferrer"
                             >
                                 <social.icon size={18} />
                             </a>
@@ -127,9 +131,9 @@ export default function Footer() {
                         Copyright © {new Date().getFullYear()} <Link href="/">Bluquoise</Link>. All Rights Reserved.
                     </p>
                     <nav className={styles.bottomNav}>
-                        <Link href="/terms-of-service">Terms & Conditions</Link>
-                        <Link href="/privacy-policy">Privacy Policy</Link>
-                        <Link href="/careers">Careers</Link>
+                        <Link href="/terms-of-service/">Terms & Conditions</Link>
+                        <Link href="/privacy-policy/">Privacy Policy</Link>
+                        <Link href="/careers/">Careers</Link>
                     </nav>
                 </div>
             </div>

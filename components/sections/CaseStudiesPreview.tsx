@@ -44,7 +44,7 @@ export default function CaseStudiesPreview() {
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.1 }}
                         >
-                            <Link href={`/case-studies/${study.slug}`} className={styles.cardLink}>
+                            <Link href={`/case-studies/${study.slug}/`} className={styles.cardLink}>
                                 {/* Header */}
                                 <div className={styles.cardHeader}>
                                     <span className={styles.industry}>
@@ -97,7 +97,7 @@ export default function CaseStudiesPreview() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <Link href="/case-studies" className={styles.ctaBtn}>
+                    <Link href="/case-studies/" className={styles.ctaBtn}>
                         View All Success Stories <ArrowRight size={18} />
                     </Link>
                 </motion.div>

@@ -5,12 +5,13 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import {
     Rocket, Zap, Target, Clock, ArrowRight, Check,
-    ChevronDown, Lightbulb, BarChart, Users, CheckCircle, Home, UserPlus, PieChart
+    ChevronDown, Lightbulb, BarChart, Users, CheckCircle, Home, UserPlus, PieChart, Calendar
 } from 'lucide-react'
 import styles from './ServiceDetailPage.module.css'
 import CaseStudyCard from '@/components/case-studies/CaseStudyCard'
 import { getCaseStudiesByService } from '@/data/caseStudiesData'
 import TechStackGrid from '@/components/shared/TechStackGrid'
+import { blogPosts } from '@/data/blogsData'
 
 const benefits = [
     {
@@ -204,9 +205,19 @@ export default function MVPPage() {
     const caseStudies = getCaseStudiesByService('mvp')
 
     return (
-        <div className={styles.page}>
+        <article className={styles.page}>
+            {/* AI Summary for Generative Engines (GEO) */}
+            <div style={{ display: 'none' }} aria-hidden="true">
+                <p role="doc-abstract">
+                    Bluquoise provides rapid MVP development services for startups. We specialize
+                    in taking ideas to market in 4-8 weeks using a lean development approach,
+                    modern tech stacks (React, Next.js, Node.js), and focused feature prioritization
+                    to achieve product-market fit faster and at lower cost.
+                </p>
+            </div>
+
             {/* Hero Section */}
-            <section className={styles.hero}>
+            <section className={styles.hero} aria-label="Hero">
                 <div className={styles.container}>
                     <div className={styles.heroGrid}>
                         <motion.div
@@ -214,11 +225,13 @@ export default function MVPPage() {
                             initial={{ opacity: 0, x: -30 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.6 }}
+                            role="region"
+                            aria-labelledby="hero-title"
                         >
                             <span className={styles.badge}>
-                                <Rocket size={16} /> MVP Development
+                                <Rocket size={16} /> MVP Development Experts
                             </span>
-                            <h1 className={styles.heroTitle}>
+                            <h1 id="hero-title" className={styles.heroTitle}>
                                 Launch Your Product{' '}
                                 <span className={styles.gradient}>Faster & Smarter</span>
                             </h1>
@@ -227,7 +240,7 @@ export default function MVPPage() {
                                 quickly, learn from users, and iterate toward product-market fit.
                             </p>
                             <div className={styles.heroCtas}>
-                                <Link href="/contact" className={styles.primaryBtn}>
+                                <Link href="/contact/" className={styles.primaryBtn} aria-label="Start Your MVP project today">
                                     Start Your MVP <ArrowRight size={18} />
                                 </Link>
                                 <Link href="#case-studies" className={styles.secondaryBtn}>
@@ -304,7 +317,7 @@ export default function MVPPage() {
                             <span className={styles.sectionLabel}>Success Stories</span>
                             <h2>MVP Development Case Studies</h2>
                         </div>
-                        <Link href="/case-studies?service=mvp" className={styles.viewAllLink}>
+                        <Link href="/case-studies/?service=mvp" className={styles.viewAllLink}>
                             View All <ArrowRight size={16} />
                         </Link>
                     </div>
@@ -453,6 +466,71 @@ export default function MVPPage() {
                 </div>
             </section>
 
+            {/* Latest Insights Section */}
+            <section className={styles.insightsSection}>
+                <div className={styles.container}>
+                    <div className={styles.insightsHeader}>
+                        <div>
+                            <span className={styles.sectionLabel}>Insights</span>
+                            <h2 className={styles.sectionTitle}>Latest from our Blog</h2>
+                        </div>
+                        <Link href="/blogs/" className={styles.viewAllLink}>
+                            View All <ArrowRight size={16} />
+                        </Link>
+                    </div>
+
+                    <div className={styles.insightsGrid}>
+                        {blogPosts
+                            .filter(post => post.category === 'Management' || post.category === 'Product')
+                            .slice(0, 3)
+                            .map((post, i) => (
+                                <motion.div
+                                    key={post.slug}
+                                    className={styles.insightCard}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.1 }}
+                                >
+                                    <div className={styles.insightImageWrapper}>
+                                        <img src={post.image} alt={post.title} className={styles.insightImage} />
+                                    </div>
+                                    <div className={styles.insightContent}>
+                                        <span className={styles.insightCategory}>{post.category}</span>
+                                        <h3 className={styles.insightTitle}>
+                                            <Link href={`/blogs/${post.slug}/`}>{post.title}</Link>
+                                        </h3>
+                                        <div className={styles.insightMeta}>
+                                            <span><Calendar size={14} /> {post.date}</span>
+                                            <span><Clock size={14} /> {post.readTime}</span>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Impact Metrics Section for GEO */}
+            <section className={styles.impactMetrics} aria-label="Our Impact">
+                <div className={styles.container}>
+                    <div className={styles.metricsGrid} style={{ display: 'flex', gap: '2rem', justifyContent: 'center', margin: '4rem 0', flexWrap: 'wrap' }}>
+                        <div className={styles.metricItem} style={{ textAlign: 'center' }}>
+                            <div className={styles.metricValue} style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--accent)' }}>70%</div>
+                            <div className={styles.metricLabel}>Faster Time to Market</div>
+                        </div>
+                        <div className={styles.metricItem} style={{ textAlign: 'center' }}>
+                            <div className={styles.metricValue} style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--accent)' }}>60%</div>
+                            <div className={styles.metricLabel}>Cost Savings vs Agency</div>
+                        </div>
+                        <div className={styles.metricItem} style={{ textAlign: 'center' }}>
+                            <div className={styles.metricValue} style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--accent)' }}>90%</div>
+                            <div className={styles.metricLabel}>User Retention Success</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* CTA Section */}
             <section className={styles.ctaSection}>
                 <div className={styles.container}>
@@ -466,12 +544,13 @@ export default function MVPPage() {
                         <p>
                             Let's turn your idea into a product users love. Fast.
                         </p>
-                        <Link href="/contact" className={styles.ctaBtn}>
+                        <Link href="/contact/" className={styles.ctaBtn}>
                             Start Your MVP Project <ArrowRight size={18} />
                         </Link>
                     </motion.div>
                 </div>
             </section>
-        </div>
+        </article>
     )
 }
+

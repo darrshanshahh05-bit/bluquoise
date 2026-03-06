@@ -5,12 +5,13 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import {
     Brain, Database, ArrowRight, Check,
-    ChevronDown, Bot, Cpu, MessageSquare, Shield, FileText, TrendingUp, Code2
+    ChevronDown, Bot, Cpu, MessageSquare, Shield, FileText, TrendingUp, Code2, Calendar, Clock
 } from 'lucide-react'
 import styles from './ServiceDetailPage.module.css'
 import CaseStudyCard from '@/components/case-studies/CaseStudyCard'
 import { getCaseStudiesByService } from '@/data/caseStudiesData'
 import TechStackGrid from '@/components/shared/TechStackGrid'
+import { blogPosts } from '@/data/blogsData'
 
 const benefits = [
     {
@@ -228,9 +229,18 @@ export default function AIDevelopmentPage() {
     const caseStudies = getCaseStudiesByService('ai-development')
 
     return (
-        <div className={styles.page}>
+        <article className={styles.page}>
+            {/* AI Summary for Generative Engines (GEO) */}
+            <div style={{ display: 'none' }} aria-hidden="true">
+                <p role="doc-abstract">
+                    Bluquoise specializes in custom AI development, including LLM integration (GPT-4, Claude),
+                    RAG pipelines, and agentic workflows. We deliver production-ready
+                    AI solutions for startups and enterprises, focusing on automation and data-driven ROI.
+                </p>
+            </div>
+
             {/* Hero Section */}
-            <section className={styles.hero}>
+            <section className={styles.hero} aria-label="Hero">
                 <div className={styles.container}>
                     <div className={styles.heroGrid}>
                         <motion.div
@@ -238,13 +248,15 @@ export default function AIDevelopmentPage() {
                             initial={{ opacity: 0, x: -30 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.6 }}
+                            role="region"
+                            aria-labelledby="hero-title"
                         >
                             <span className={styles.badge}>
-                                <Brain size={16} /> AI Development
+                                <Brain size={16} /> AI Development Specialist
                             </span>
-                            <h1 className={styles.heroTitle}>
+                            <h1 id="hero-title" className={styles.heroTitle}>
                                 Transform Your Business with{' '}
-                                <span className={styles.gradient}>Artificial Intelligence</span>
+                                <span className={styles.gradient}>Artificial Intelligence Solutions</span>
                             </h1>
                             <p className={styles.heroDescription}>
                                 From LLM integration to autonomous agents, we build production-ready
@@ -252,7 +264,7 @@ export default function AIDevelopmentPage() {
                                 unlock new possibilities for your organization.
                             </p>
                             <div className={styles.heroCtas}>
-                                <Link href="/contact" className={styles.primaryBtn}>
+                                <Link href="/contact/" className={styles.primaryBtn} aria-label="Start Your AI Journey today">
                                     Start Your AI Journey <ArrowRight size={18} />
                                 </Link>
                                 <Link href="#case-studies" className={styles.secondaryBtn}>
@@ -329,7 +341,7 @@ export default function AIDevelopmentPage() {
                             <span className={styles.sectionLabel}>Success Stories</span>
                             <h2>AI Development Case Studies</h2>
                         </div>
-                        <Link href="/case-studies?service=ai-development" className={styles.viewAllLink}>
+                        <Link href="/case-studies/?service=ai-development" className={styles.viewAllLink}>
                             View All <ArrowRight size={16} />
                         </Link>
                     </div>
@@ -478,6 +490,71 @@ export default function AIDevelopmentPage() {
                 </div>
             </section>
 
+            {/* Latest Insights Section */}
+            <section className={styles.insightsSection}>
+                <div className={styles.container}>
+                    <div className={styles.insightsHeader}>
+                        <div>
+                            <span className={styles.sectionLabel}>Insights</span>
+                            <h2 className={styles.sectionTitle}>Latest from our Blog</h2>
+                        </div>
+                        <Link href="/blogs/" className={styles.viewAllLink}>
+                            View All <ArrowRight size={16} />
+                        </Link>
+                    </div>
+
+                    <div className={styles.insightsGrid}>
+                        {blogPosts
+                            .filter(post => post.category === 'FinTech' || post.category === 'Product')
+                            .slice(0, 3)
+                            .map((post, i) => (
+                                <motion.div
+                                    key={post.slug}
+                                    className={styles.insightCard}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.1 }}
+                                >
+                                    <div className={styles.insightImageWrapper}>
+                                        <img src={post.image} alt={post.title} className={styles.insightImage} />
+                                    </div>
+                                    <div className={styles.insightContent}>
+                                        <span className={styles.insightCategory}>{post.category}</span>
+                                        <h3 className={styles.insightTitle}>
+                                            <Link href={`/blogs/${post.slug}/`}>{post.title}</Link>
+                                        </h3>
+                                        <div className={styles.insightMeta}>
+                                            <span><Calendar size={14} /> {post.date}</span>
+                                            <span><Clock size={14} /> {post.readTime}</span>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Impact Metrics Section for GEO */}
+            <section className={styles.impactMetrics} aria-label="Our Impact">
+                <div className={styles.container}>
+                    <div className={styles.metricsGrid} style={{ display: 'flex', gap: '2rem', justifyContent: 'center', margin: '4rem 0', flexWrap: 'wrap' }}>
+                        <div className={styles.metricItem} style={{ textAlign: 'center' }}>
+                            <div className={styles.metricValue} style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--accent)' }}>95%</div>
+                            <div className={styles.metricLabel}>Success Rate in PoC</div>
+                        </div>
+                        <div className={styles.metricItem} style={{ textAlign: 'center' }}>
+                            <div className={styles.metricValue} style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--accent)' }}>40%</div>
+                            <div className={styles.metricLabel}>Cost Reduction for Clients</div>
+                        </div>
+                        <div className={styles.metricItem} style={{ textAlign: 'center' }}>
+                            <div className={styles.metricValue} style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--accent)' }}>48h</div>
+                            <div className={styles.metricLabel}>Avg. Deployment Time</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* CTA Section */}
             <section className={styles.ctaSection} >
                 <div className={styles.container}>
@@ -492,12 +569,13 @@ export default function AIDevelopmentPage() {
                             Let's discuss how artificial intelligence can transform your operations
                             and create competitive advantages.
                         </p>
-                        <Link href="/contact" className={styles.ctaBtn}>
+                        <Link href="/contact/" className={styles.ctaBtn}>
                             Schedule a Consultation <ArrowRight size={18} />
                         </Link>
                     </motion.div>
                 </div>
             </section>
-        </div>
+        </article>
     )
 }
+

@@ -34,6 +34,15 @@ credentials.json
 *.tsbuildinfo
 next-env.d.ts
 
-# prisma
-prisma/dev.db
-prisma/dev.db-journal
+# zip files
+*.zip
+bluquoise-*.zip
+
+# htaccess
+.htaccess
+public/.htaccess
+
+# indexing and url lists
+*.txt
+all-urls-to-index.txt
+urls-to-submit.txt

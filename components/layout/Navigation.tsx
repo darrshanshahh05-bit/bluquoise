@@ -9,23 +9,23 @@ import styles from './Navigation.module.css'
 const navItems = [
     {
         label: 'Our Services',
-        href: '#',
+        href: '/services/',
         isDropdownOnly: true,
         children: [
-            { label: 'AI Development', href: '/services/ai-development' },
-            { label: 'Product Strategy', href: '/services/product-strategy' },
-            { label: 'UI/UX Design', href: '/services/ui-ux' },
-            { label: 'Mobile Development', href: '/services/mobile' },
-            { label: 'Web Development', href: '/services/web' },
-            { label: 'MVP Development', href: '/services/mvp' },
+            { label: 'AI Development', href: '/services/ai-development/' },
+            { label: 'Product Strategy', href: '/services/product-strategy/' },
+            { label: 'UI/UX Design', href: '/services/ui-ux/' },
+            { label: 'Mobile Development', href: '/services/mobile/' },
+            { label: 'Web Development', href: '/services/web/' },
+            { label: 'MVP Development', href: '/services/mvp/' },
         ]
     },
-    { label: 'Our Expertise', href: '/expertise' },
-    { label: 'Success Stories', href: '/case-studies' },
-    { label: 'Blogs', href: '/blogs' },
-    { label: 'About Us', href: '/about' },
-    { label: 'Contact Us', href: '/contact' },
-    { label: 'Careers', href: '/careers' },
+    { label: 'Our Expertise', href: '/expertise/' },
+    { label: 'Success Stories', href: '/case-studies/' },
+    { label: 'Blogs', href: '/blogs/' },
+    { label: 'About Us', href: '/about/' },
+    { label: 'Contact Us', href: '/contact/' },
+    { label: 'Careers', href: '/careers/' },
 ]
 
 export default function Navigation() {
@@ -55,7 +55,7 @@ export default function Navigation() {
                 <Link href="/" className={styles.logo}>
                     <img
                         src="/images/bluquoise-logo.png"
-                        alt="Bluquoise"
+                        alt="Bluquoise - AI-Powered Software Development & IT Solutions"
                         className={styles.logoImage}
                     />
                 </Link>
@@ -89,7 +89,7 @@ export default function Navigation() {
                     ))}
                 </nav>
 
-                <Link href="/contact" className={styles.ctaButton}>
+                <Link href="/contact/" className={styles.ctaButton}>
                     Get In Touch
                     <ArrowRight size={16} />
                 </Link>
@@ -126,7 +126,7 @@ export default function Navigation() {
                             )}
                         </div>
                     ))}
-                    <Link href="/contact" className={styles.mobileCta}>
+                    <Link href="/contact/" className={styles.mobileCta}>
                         Get In Touch
                         <ArrowRight size={16} />
                     </Link>

@@ -116,6 +116,27 @@ export default function BlogDetailPage({ post }: BlogDetailPageProps) {
                                 </div>
                             </div>
 
+                            {/* Related Services - Cross linking for SEO */}
+                            <div className={styles.servicesBox}>
+                                <h4 className={styles.servicesTitle}>
+                                    <ArrowRight size={16} /> Related Services
+                                </h4>
+                                <div className={styles.serviceLinks}>
+                                    <Link href="/services/ai-development/" className={styles.serviceLink}>
+                                        AI Development <ArrowRight size={14} />
+                                    </Link>
+                                    <Link href="/services/web/" className={styles.serviceLink}>
+                                        Web Development <ArrowRight size={14} />
+                                    </Link>
+                                    <Link href="/services/mobile/" className={styles.serviceLink}>
+                                        Mobile App Dev <ArrowRight size={14} />
+                                    </Link>
+                                    <Link href="/services/ui-ux/" className={styles.serviceLink}>
+                                        UI/UX Design <ArrowRight size={14} />
+                                    </Link>
+                                </div>
+                            </div>
+
                             {/* Tags */}
                             <div className={styles.tagsBox}>
                                 <h4 className={styles.tagsTitle}>
@@ -178,7 +199,7 @@ export default function BlogDetailPage({ post }: BlogDetailPageProps) {
                         viewport={{ once: true }}
                     >
                         <h2 className={styles.sectionTitle}>Related Articles</h2>
-                        <Link href="/blogs" className={styles.viewAllLink}>
+                        <Link href="/blogs/" className={styles.viewAllLink}>
                             View All <ArrowRight size={16} />
                         </Link>
                     </motion.div>
@@ -203,7 +224,7 @@ export default function BlogDetailPage({ post }: BlogDetailPageProps) {
                                 <div className={styles.relatedContent}>
                                     <span className={styles.relatedCategory}>{relatedPost.category}</span>
                                     <h3 className={styles.relatedTitle}>
-                                        <Link href={`/blogs/${relatedPost.slug}`}>
+                                        <Link href={`/blogs/${relatedPost.slug}/`}>
                                             {relatedPost.title}
                                         </Link>
                                     </h3>

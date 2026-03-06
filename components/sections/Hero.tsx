@@ -69,10 +69,10 @@ export default function Hero() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.5 }}
                     >
-                        <Link href="/contact" className={styles.primaryBtn}>
+                        <Link href="/contact/" className={styles.primaryBtn}>
                             Start Your Project <ArrowRight size={18} />
                         </Link>
-                        <Link href="/case-studies" className={styles.secondaryBtn}>
+                        <Link href="/case-studies/" className={styles.secondaryBtn}>
                             View Our Work
                         </Link>
                     </motion.div>
@@ -88,7 +88,7 @@ export default function Hero() {
                     <div className={styles.imageWrapper}>
                         <Image
                             src="/images/hero-team.jpg"
-                            alt="Team collaborating on digital products"
+                            alt="Bluquoise software development team collaborating on a digital product strategy"
                             width={800}
                             height={600}
                             priority

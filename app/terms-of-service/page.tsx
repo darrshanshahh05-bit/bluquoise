@@ -5,6 +5,9 @@ import styles from '../privacy-policy/legal.module.css'
 export const metadata: Metadata = {
     title: 'Terms of Service',
     description: 'Terms of Service for Bluquoise - Read our terms and conditions for using our services.',
+    alternates: {
+        canonical: 'https://www.bluquoise.com/terms-of-service/',
+    },
 }
 
 export default function TermsOfService() {
@@ -125,7 +128,7 @@ export default function TermsOfService() {
                     <ul>
                         <li>Email: support@bluquoise.com</li>
                         <li>Phone: +91 7304568249</li>
-                        <li>Website: <Link href="/contact">Contact Page</Link></li>
+                        <li>Website: <Link href="/contact/">Contact Page</Link></li>
                     </ul>
                 </section>
             </div>

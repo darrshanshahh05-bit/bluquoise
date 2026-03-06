@@ -115,42 +115,42 @@ const appCapabilities = [
         title: 'AI Development',
         description: 'Build production-ready AI solutions with LLM integration, RAG pipelines, and autonomous agents.',
         technologies: ['GPT-4', 'Claude', 'LangChain', 'RAG'],
-        href: '/services/ai-development',
+        href: '/services/ai-development/',
     },
     {
         icon: Lightbulb,
         title: 'Product Strategy',
         description: 'Define your product vision, identify market opportunities, and create a roadmap for success.',
         technologies: ['Research', 'Roadmaps', 'Go-to-Market', 'Feasibility'],
-        href: '/services/product-strategy',
+        href: '/services/product-strategy/',
     },
     {
         icon: Palette,
         title: 'UI/UX Design',
         description: 'Beautiful, intuitive interfaces designed to delight users and drive conversions.',
         technologies: ['Figma', 'Design Systems', 'Prototyping', 'User Research'],
-        href: '/services/ui-ux',
+        href: '/services/ui-ux/',
     },
     {
         icon: Smartphone,
         title: 'Mobile Development',
         description: 'Native and cross-platform mobile applications for iOS and Android with pixel-perfect UI.',
         technologies: ['React Native', 'Flutter', 'Swift', 'Kotlin'],
-        href: '/services/mobile',
+        href: '/services/mobile/',
     },
     {
         icon: Monitor,
         title: 'Web Development',
         description: 'Full-stack web apps with modern frameworks, responsive design, and seamless user experiences.',
         technologies: ['React', 'Next.js', 'Node.js', 'APIs'],
-        href: '/services/web',
+        href: '/services/web/',
     },
     {
         icon: Rocket,
         title: 'MVP Development',
         description: 'Launch your product fast with rapid MVP development. Core features to validate your idea.',
         technologies: ['Prototyping', 'Scalable Arch', 'Launch Support', 'Iteration'],
-        href: '/services/mvp',
+        href: '/services/mvp/',
     },
 ]
 
@@ -659,7 +659,7 @@ export default function ExpertisePageClient() {
                                             </li>
                                         ))}
                                     </ul>
-                                    <Link href="/contact" className={styles.engagementBtn}>
+                                    <Link href="/contact/" className={styles.engagementBtn}>
                                         Get Started <ArrowRight size={16} />
                                     </Link>
                                 </div>
@@ -723,7 +723,7 @@ export default function ExpertisePageClient() {
                             Let's discuss how our expertise can accelerate your next project
                         </p>
                         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                            <Link href="/contact" className={styles.ctaBtn}>
+                            <Link href="/contact/" className={styles.ctaBtn}>
                                 Talk to an Expert <ArrowRight size={18} />
                             </Link>
                         </motion.div>

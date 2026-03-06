@@ -5,6 +5,9 @@ import styles from './legal.module.css'
 export const metadata: Metadata = {
     title: 'Privacy Policy',
     description: 'Privacy Policy for Bluquoise - Learn how we collect, use, and protect your personal information.',
+    alternates: {
+        canonical: 'https://www.bluquoise.com/privacy-policy/',
+    },
 }
 
 export default function PrivacyPolicy() {
@@ -130,7 +133,7 @@ export default function PrivacyPolicy() {
                     <ul>
                         <li>Email: support@bluquoise.com</li>
                         <li>Phone: +91 7304568249</li>
-                        <li>Website: <Link href="/contact">Contact Page</Link></li>
+                        <li>Website: <Link href="/contact/">Contact Page</Link></li>
                     </ul>
                 </section>
             </div>

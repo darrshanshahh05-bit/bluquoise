@@ -170,14 +170,16 @@
 }
 
 .shareBox,
-.tagsBox {
+.tagsBox,
+.servicesBox {
     background: var(--bg-light);
     border-radius: var(--radius-xl);
     padding: var(--space-6);
 }
 
 .shareTitle,
-.tagsTitle {
+.tagsTitle,
+.servicesTitle {
     display: flex;
     align-items: center;
     gap: var(--space-2);
@@ -188,8 +190,45 @@
 }
 
 .shareTitle svg,
-.tagsTitle svg {
+.tagsTitle svg,
+.servicesTitle svg {
     color: var(--primary);
+}
+
+.serviceLinks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.serviceLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+}
+
+.serviceLink:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateX(4px);
+}
+
+.serviceLink svg {
+    opacity: 0;
+    transition: all 0.2s ease;
+}
+
+.serviceLink:hover svg {
+    opacity: 1;
+    transform: translateX(2px);
 }
 
 .shareButtons {
@@ -594,9 +633,10 @@
     }
 
     .shareBox,
-    .tagsBox {
+    .tagsBox,
+    .servicesBox {
         flex: 1;
-        min-width: 200px;
+        min-width: 250px;
     }
 }
 

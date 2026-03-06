@@ -59,6 +59,19 @@
     margin-bottom: var(--space-4);
 }
 
+.serviceLink {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--primary);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.serviceLink:hover {
+    opacity: 0.8;
+}
+
 .meta span {
     display: flex;
     align-items: center;

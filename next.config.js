@@ -1,7 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    // Removed 'output: export' to enable API routes for Vercel
+    output: 'export',
+    trailingSlash: true,
     images: {
+        unoptimized: true,
         remotePatterns: [
             { protocol: 'https', hostname: '**' },
         ],

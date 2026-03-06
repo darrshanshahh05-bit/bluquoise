@@ -392,7 +392,7 @@ export default function AboutPageClient() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                     >
-                        <Link href="/contact" className={styles.ctaBtn}>
+                        <Link href="/contact/" className={styles.ctaBtn}>
                             Start Your Project <ArrowRight size={18} />
                         </Link>
                     </motion.div>
@@ -489,7 +489,7 @@ export default function AboutPageClient() {
                                 <div className={styles.teamPhoto}>
                                     <Image
                                         src={member.image}
-                                        alt={member.name}
+                                        alt={`${member.name} - ${member.role} at Bluquoise Solutions`}
                                         fill
                                         style={{ objectFit: 'cover', objectPosition: 'top' }}
                                     />
@@ -544,10 +544,10 @@ export default function AboutPageClient() {
                         <h2>Ready to Transform Your <span className={styles.gradient}>Business</span>?</h2>
                         <p>Let's discuss how our team can help you achieve your digital goals.</p>
                         <div className={styles.ctaButtons}>
-                            <Link href="/contact" className={styles.primaryBtn}>
+                            <Link href="/contact/" className={styles.primaryBtn}>
                                 Get Started <ArrowRight size={18} />
                             </Link>
-                            <Link href="/expertise" className={styles.secondaryBtn}>
+                            <Link href="/expertise/" className={styles.secondaryBtn}>
                                 Our Expertise
                             </Link>
                         </div>

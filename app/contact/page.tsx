@@ -2,22 +2,32 @@ import type { Metadata } from 'next'
 import ContactPageClient from '@/components/contact/ContactPageClient'
 
 export const metadata: Metadata = {
-    title: 'Contact Us - Get a Free Consultation',
-    description: 'Contact Bluquoise for your software development needs. Get a free 30-minute consultation. We respond within 24 hours. Call +91 7304568249 or email support@bluquoise.com.',
+    title: 'Get a Free Quote | Hire Expert AI & Software Developers',
+    description: 'Ready to scale? Contact Bluquoise for a free 30-min AI & Software consultation. We respond in 24 hours. Call +91 7304568249 or email support@bluquoise.com today!',
     keywords: [
-        'contact Bluquoise',
-        'software development consultation',
-        'hire developers India',
-        'IT consulting contact',
-        'project inquiry'
+        'Contact Bluquoise IT Solutions', 'software development quote India', 'hire developers Mumbai',
+        'free AI consultation Mumbai', 'software project estimate India', 'book tech consultation',
+        'offshore development inquiry', 'IT services Mumbai', 'hire dedicated engineers',
+        'MVP development quote', 'mobile app inquiry India', 'SaaS project consultation'
     ],
     alternates: {
-        canonical: '/contact',
+        canonical: 'https://www.bluquoise.com/contact/',
     },
     openGraph: {
-        title: 'Contact Bluquoise - Get a Free Consultation',
-        description: 'Contact Bluquoise for your software development needs. Get a free 30-minute consultation. We respond within 24 hours.',
-        url: '/contact',
+        title: 'Contact Bluquoise | Get Your Free 30-Min Consultation',
+        description: 'Scale your business with expert AI and software solutions. Contact us today for a free project estimate within 24 hours.',
+        url: 'https://www.bluquoise.com/contact/',
+        images: ['https://www.bluquoise.com/images/og-image.jpg'],
+        type: 'website',
+        siteName: 'Bluquoise',
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Get a Software Development Quote | Bluquoise',
+        description: 'Vetted engineering team ready to build your next big idea. 24-hour response time. Free consultation.',
+        images: ['https://www.bluquoise.com/images/og-image.jpg'],
+        creator: '@bluquoise',
+        site: '@bluquoise',
     },
 }
 
@@ -28,7 +38,7 @@ const jsonLd = {
     name: 'Contact Bluquoise',
     description: 'Get in touch with Bluquoise for software development services',
     mainEntity: {
-        '@type': 'Organization',
+        '@type': 'ProfessionalService',
         name: 'Bluquoise',
         telephone: '+91-7304568249',
         email: 'support@bluquoise.com',
@@ -38,6 +48,17 @@ const jsonLd = {
             addressRegion: 'Maharashtra',
             addressCountry: 'IN'
         },
+        geo: {
+            '@type': 'GeoCoordinates',
+            latitude: '19.0760',
+            longitude: '72.8777'
+        },
+        areaServed: [
+            { '@type': 'Country', 'name': 'IN' },
+            { '@type': 'Country', 'name': 'US' },
+            { '@type': 'Country', 'name': 'GB' },
+            { '@type': 'Country', 'name': 'AE' }
+        ],
         openingHoursSpecification: {
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],

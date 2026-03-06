@@ -11,6 +11,8 @@ import styles from './ServiceDetailPage.module.css'
 import CaseStudyCard from '@/components/case-studies/CaseStudyCard'
 import { getCaseStudiesByService } from '@/data/caseStudiesData'
 import TechStackGrid from '@/components/shared/TechStackGrid'
+import { blogPosts } from '@/data/blogsData'
+import { Clock, Calendar } from 'lucide-react'
 
 const benefits = [
     {
@@ -249,7 +251,7 @@ export default function UIUXPage() {
                                 beautiful designs that solve real problems and drive engagement.
                             </p>
                             <div className={styles.heroCtas}>
-                                <Link href="/contact" className={styles.primaryBtn}>
+                                <Link href="/contact/" className={styles.primaryBtn}>
                                     Start a Design Project <ArrowRight size={18} />
                                 </Link>
                                 <Link href="#case-studies" className={styles.secondaryBtn}>
@@ -326,7 +328,7 @@ export default function UIUXPage() {
                             <span className={styles.sectionLabel}>Success Stories</span>
                             <h2>UI/UX Design Case Studies</h2>
                         </div>
-                        <Link href="/case-studies?service=ui-ux" className={styles.viewAllLink}>
+                        <Link href="/case-studies/?service=ui-ux" className={styles.viewAllLink}>
                             View All <ArrowRight size={16} />
                         </Link>
                     </div>
@@ -475,6 +477,51 @@ export default function UIUXPage() {
                 </div>
             </section>
 
+            {/* Latest Insights Section */}
+            <section className={styles.insightsSection}>
+                <div className={styles.container}>
+                    <div className={styles.insightsHeader}>
+                        <div>
+                            <span className={styles.sectionLabel}>Insights</span>
+                            <h2 className={styles.sectionTitle}>Latest from our Blog</h2>
+                        </div>
+                        <Link href="/blogs/" className={styles.viewAllLink}>
+                            View All <ArrowRight size={16} />
+                        </Link>
+                    </div>
+
+                    <div className={styles.insightsGrid}>
+                        {blogPosts
+                            .filter(post => post.category === 'Design' || post.category === 'Product')
+                            .slice(0, 3)
+                            .map((post, i) => (
+                                <motion.div
+                                    key={post.slug}
+                                    className={styles.insightCard}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.1 }}
+                                >
+                                    <div className={styles.insightImageWrapper}>
+                                        <img src={post.image} alt={post.title} className={styles.insightImage} />
+                                    </div>
+                                    <div className={styles.insightContent}>
+                                        <span className={styles.insightCategory}>{post.category}</span>
+                                        <h3 className={styles.insightTitle}>
+                                            <Link href={`/blogs/${post.slug}/`}>{post.title}</Link>
+                                        </h3>
+                                        <div className={styles.insightMeta}>
+                                            <span><Calendar size={14} /> {post.date}</span>
+                                            <span><Clock size={14} /> {post.readTime}</span>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            ))}
+                    </div>
+                </div>
+            </section>
+
             {/* CTA Section */}
             <section className={styles.ctaSection}>
                 <div className={styles.container}>
@@ -489,7 +536,7 @@ export default function UIUXPage() {
                             Let's create designs that your users will love and your
                             business will thrive on.
                         </p>
-                        <Link href="/contact" className={styles.ctaBtn}>
+                        <Link href="/contact/" className={styles.ctaBtn}>
                             Start a Design Project <ArrowRight size={18} />
                         </Link>
                     </motion.div>

@@ -10,6 +10,9 @@ interface CaseStudy {
     title: string
     client: string
     industry: string
+    industrySlug: string
+    service: string
+    serviceSlug: string
     category: string
     excerpt: string
     challenge: {
@@ -73,6 +76,9 @@ export default function CaseStudyDetailClient({
                         <div className={styles.meta}>
                             <span><Building2 size={16} /> {study.client}</span>
                             <span><Tag size={16} /> {study.industry}</span>
+                            <Link href={`/services/${study.serviceSlug}`} className={styles.serviceLink}>
+                                <Tag size={16} /> {study.service}
+                            </Link>
                         </div>
 
                         <p className={styles.excerpt}>{study.excerpt}</p>

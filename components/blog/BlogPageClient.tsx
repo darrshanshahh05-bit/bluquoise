@@ -54,7 +54,7 @@ export default function BlogPageClient() {
                                     </div>
 
                                     <h2 className={styles.postTitle}>
-                                        <Link href={`/blogs/${post.slug}`}>{post.title}</Link>
+                                        <Link href={`/blogs/${post.slug}/`}>{post.title}</Link>
                                     </h2>
                                     <p className={styles.excerpt}>{post.excerpt}</p>
 
@@ -62,7 +62,7 @@ export default function BlogPageClient() {
                                         <div className={styles.author}>
                                             <User size={14} /> {post.author.name}
                                         </div>
-                                        <Link href={`/blogs/${post.slug}`} className={styles.readMore}>
+                                        <Link href={`/blogs/${post.slug}/`} className={styles.readMore}>
                                             Read More <ArrowRight size={16} />
                                         </Link>
                                     </div>

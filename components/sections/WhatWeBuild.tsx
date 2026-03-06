@@ -11,42 +11,42 @@ const services = [
         title: 'AI Development',
         description: 'Build intelligent AI solutions with LLM integration, RAG pipelines, and autonomous agents.',
         features: ['GPT-4 & Claude Integration', 'RAG Pipelines', 'Agentic Workflows'],
-        href: '/services/ai-development'
+        href: '/services/ai-development/'
     },
     {
         icon: Lightbulb,
         title: 'Product Strategy',
         description: 'Define your product vision, roadmap, and go-to-market strategy with data-driven insights.',
         features: ['Market Research', 'Competitive Analysis', 'Roadmap Planning'],
-        href: '/services/product-strategy'
+        href: '/services/product-strategy/'
     },
     {
         icon: Palette,
         title: 'UI/UX Design',
         description: 'Creating intuitive, beautiful interfaces that users love to interact with.',
         features: ['User Research', 'Wireframing', 'Visual Design'],
-        href: '/services/ui-ux'
+        href: '/services/ui-ux/'
     },
     {
         icon: Smartphone,
         title: 'Mobile Development',
         description: 'Build native and cross-platform mobile apps for iOS and Android.',
         features: ['React Native', 'Flutter', 'Native iOS & Android'],
-        href: '/services/mobile'
+        href: '/services/mobile/'
     },
     {
         icon: Globe,
         title: 'Web Development',
         description: 'Full-stack web applications with modern frameworks and scalable architecture.',
         features: ['React & Next.js', 'Node.js Backend', 'Cloud Deployment'],
-        href: '/services/web'
+        href: '/services/web/'
     },
     {
         icon: Rocket,
         title: 'MVP Development',
         description: 'Rapidly build and launch your minimum viable product to market.',
         features: ['Fast Iteration', 'Scalable Architecture', 'Launch Support'],
-        href: '/services/mvp'
+        href: '/services/mvp/'
     },
 ]
 
